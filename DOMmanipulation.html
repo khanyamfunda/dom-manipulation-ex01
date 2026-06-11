@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Spell Generator</title>
+</head>
+<body>
+  <h1>WELCOME to the Magical Spell Generator!</h1>
+  <div id="spellArea"></div>
+  <button id="generateButton">Generate Spell</button>
+  <button id="resetButton">Reset</button>
+  <ul id="ingredientsList">
+    <li>Dragon Scale</li>
+    <li>Phoenix Feather</li>
+    <li>Unicorn Horn</li>
+  </ul>
+<script>
+   const spellArea = document.getElementById('spellArea');
+    const generateButton = document.getElementById('generateButton');
+    const resetButton = document.getElementById('resetButton');
+
+    let timer;
+
+    generateButton.addEventListener('click', () => {
+      clearInterval(timer);
+
+      const itemsList = document.querySelectorAll('#ingredientsList li'); 
+      const randomIndex = Math.floor(Math.random() * itemsList.length);  
+      const randomIngredient = itemsList[randomIndex].textContent;
+
+      const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+      spellArea.style.backgroundColor = randomColor; 
+
+      let countdown = 3;
+      spellArea.textContent = countdown;
+
+      timer = setInterval(() => {  
+        countdown--;
+
+        if (countdown > 0) {
+          spellArea.textContent = countdown;
+        } else {
+          clearInterval(timer);
+          spellArea.textContent = `Spell ingredient is: ${randomIngredient}!`; // Fix 5: backticks
+        }
+      }, 1000); 
+    });
+
+    resetButton.addEventListener('click', () => {
+      clearInterval(timer);
+      spellArea.textContent = '';
+      spellArea.style.backgroundColor = '';
+    });
+    
+</script>
+  
+</body>
+</html>
